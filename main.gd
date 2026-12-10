@@ -4,17 +4,20 @@ extends Node2D
 @onready var player=$Player
 @onready var strawberry=$StrawberryShelf
 @onready var banana=$BananaShelf
-@onready var  holding_label=$HUD/HoldingLabel
+@onready var holding_label=$HUD/HoldingLabel
+@onready var blueberry=$BlueberryShelf
 
 var held_fruit=""
 
 func _ready():
 	strawberry.get_node("Prompt").hide()
 	banana.get_node("Prompt").hide()
+	blueberry.get_node("Prompt").hide()
 	holding_label.text="Holding: nothing"
 func _physics_process(delta):
 	check_shelf(strawberry, "Strawberry")
 	check_shelf(banana, "Banana")
+	check_shelf(blueberry, "Blueberry")
 func check_shelf(shelf: Area2D, fruit:String):
 	var prompt=shelf.get_node("Prompt")
 	if not shelf.overlaps_body(player):
