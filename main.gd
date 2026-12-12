@@ -18,11 +18,13 @@ func _ready():
 	banana.get_node("Prompt").hide()
 	blueberry.get_node("Prompt").hide()
 	holding_label.text="Holding: nothing"
+	blender_prompt.hide()
 	blender_label.text="Blender: Empty"
 func _physics_process(delta):
 	check_shelf(strawberry, "Strawberry")
 	check_shelf(banana, "Banana")
 	check_shelf(blueberry, "Blueberry")
+	check_blender()
 func check_shelf(shelf: Area2D, fruit:String):
 	var prompt=shelf.get_node("Prompt")
 	if not shelf.overlaps_body(player):
@@ -38,3 +40,27 @@ func check_shelf(shelf: Area2D, fruit:String):
 		prompt.text="[E] Take "+fruit
 	else:
 		prompt.text="[E] Swap for "+fruit
+func check_blender():
+	if not blender.overlaps_body(player):
+		blender_prompt.hide()
+		return
+	blender_prompt.show()
+	if Input.is_action_just_pressed("interact"):
+		if held_fruit!="":
+			blender_fruits.append(held_fruit)
+			held_fruit=""
+			holding_label.text="Holding: nothing"
+	elif Input.is_action_just_pressed("remove_fruit"):
+		if not blender_fruits.is_empty() and held_fruit=="":
+			held_fruit=blender_fruits.pop_back()
+			holding_label.text="Holding: "+held_fruit
+	if blender_fruits.is_empty():
+		blender_label.text="Blender: Empty"
+	else:
+		blender_label.text="Blender: "+", ".join(blender_fruits)
+	if held_fruit!="":
+		blender_prompt.text="[E] Add "+held_fruit
+	elif blender_fruits.is_empty():
+		blender_prompt.text="Bring a fruit"
+	else:
+		blender_prompt.text="[R] Remove last fruit"

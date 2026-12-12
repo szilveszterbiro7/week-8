@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cws87fhnw8pr4"]
+
+[ext_resource type="Script" uid="uid://dcnqmw2epmfr5" path="res://Scenes/blender.gd" id="1_wojt7"]
+
+[node name="BlenderUI" type="CanvasLayer" unique_id=395107139]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1417017163]
+offset_right = 1169.0
+offset_bottom = 657.0
+color = Color(0.27058825, 0.27058825, 0.3254902, 1)
+
+[node name="Blender" type="Node2D" parent="." unique_id=770287190]
+position = Vector2(553, 300)
+script = ExtResource("1_wojt7")
+
+[node name="Title" type="Label" parent="." unique_id=1175121299]
+offset_right = 1152.0
+offset_bottom = 59.0
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=593982313]
+offset_right = 128.0
+offset_bottom = 62.0
+
+[node name="Instructions" type="Label" parent="." unique_id=2021721923]
+offset_left = 409.0
+offset_top = 52.0
+offset_right = 449.0
+offset_bottom = 75.0
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1060436288]
+offset_right = 40.0
+offset_bottom = 23.0

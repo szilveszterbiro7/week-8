@@ -270,7 +270,7 @@ b = Vector2(1222, 4)
 size = Vector2(158, 154.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jjvhh"]
-size = Vector2(122, 58.25)
+size = Vector2(198, 61.25)
 
 [node name="Main" type="Node2D" unique_id=1225101251]
 script = ExtResource("1_jjgbg")
@@ -352,14 +352,14 @@ text = "Strawberries"
 position = Vector2(359, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blender" unique_id=700201040]
-position = Vector2(223, -10.125)
+position = Vector2(223, -8.625)
 shape = SubResource("RectangleShape2D_jjvhh")
 
 [node name="Prompt" type="Label" parent="Blender" unique_id=996045196]
-offset_left = -8.0
-offset_top = -38.0
-offset_right = 161.0
-offset_bottom = 18.0
+offset_left = 288.0
+offset_top = -33.0
+offset_right = 457.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
