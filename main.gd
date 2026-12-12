@@ -6,14 +6,19 @@ extends Node2D
 @onready var banana=$BananaShelf
 @onready var holding_label=$HUD/HoldingLabel
 @onready var blueberry=$BlueberryShelf
+@onready var blender=$Blender
+@onready var blender_prompt=$Blender/Prompt
+@onready var blender_label=$HUD/BlenderLabel
 
 var held_fruit=""
+var blender_fruits=[]
 
 func _ready():
 	strawberry.get_node("Prompt").hide()
 	banana.get_node("Prompt").hide()
 	blueberry.get_node("Prompt").hide()
 	holding_label.text="Holding: nothing"
+	blender_label.text="Blender: Empty"
 func _physics_process(delta):
 	check_shelf(strawberry, "Strawberry")
 	check_shelf(banana, "Banana")
