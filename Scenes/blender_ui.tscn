@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cws87fhnw8pr4"]
 
+[ext_resource type="Script" uid="uid://b4kst6mr2xepb" path="res://Scenes/blender_ui.gd" id="1_8cav6"]
 [ext_resource type="Script" uid="uid://dcnqmw2epmfr5" path="res://Scenes/blender.gd" id="1_wojt7"]
 
 [node name="BlenderUI" type="CanvasLayer" unique_id=395107139]
+script = ExtResource("1_8cav6")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1417017163]
 offset_right = 1169.0
