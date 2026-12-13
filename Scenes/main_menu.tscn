@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bdm43pnrdjalk"]
+
+[ext_resource type="Texture2D" uid="uid://cgr1x3aro043r" path="res://Assets/main menu.jpg" id="1_28flt"]
+[ext_resource type="Script" uid="uid://0vo6nxqwn6dt" path="res://Scenes/main_menu.gd" id="1_48xlc"]
+
+[node name="MainMenu" type="Control" unique_id=1021045469]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48xlc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=862313810]
+layout_mode = 0
+offset_right = 1146.0
+offset_bottom = 668.0
+color = Color(0.3764706, 0.8039216, 0.95686275, 1)
+
+[node name="BackGround" type="TextureRect" parent="." unique_id=1913298301]
+layout_mode = 0
+offset_right = 797.0
+offset_bottom = 649.0
+texture = ExtResource("1_28flt")
+expand_mode = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=843028653]
+layout_mode = 0
+offset_left = 625.0
+offset_top = 155.0
+offset_right = 1088.0
+offset_bottom = 262.0
+theme_override_font_sizes/font_size = 40
+text = "PLAY"
+
+[node name="Exit" type="Button" parent="." unique_id=1794185120]
+layout_mode = 0
+offset_left = 621.0
+offset_top = 379.0
+offset_right = 1092.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 40
+text = "EXIT"
+
+[node name="Title" type="Label" parent="." unique_id=1083963925]
+layout_mode = 0
+offset_right = 1147.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.035584025, 6.738305e-07, 0.76231056, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.13333334, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 60
+text = "SmoothieRush"
+horizontal_alignment = 1
