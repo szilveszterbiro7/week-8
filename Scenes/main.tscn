@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c3fcunvy1ftm" path="res://Assets/Modern_tiles_Free/Interiors_free/16x16/Room_Builder_free_16x16.png" id="2_kry3j"]
 [ext_resource type="Script" uid="uid://cn0guyirvwykd" path="res://Scenes/player.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://eqo6uufnqion" path="res://Assets/player.png" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://cws87fhnw8pr4" path="res://Scenes/blender_ui.tscn" id="5_kry3j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
 texture = ExtResource("2_kry3j")
@@ -331,10 +332,10 @@ position = Vector2(41, 38)
 shape = SubResource("RectangleShape2D_x6n8h")
 
 [node name="Prompt" type="Label" parent="StrawberryShelf" unique_id=218053347]
-offset_left = -41.0
-offset_top = 14.0
-offset_right = 128.0
-offset_bottom = 70.0
+offset_left = -38.0
+offset_top = 120.0
+offset_right = 131.0
+offset_bottom = 176.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -381,10 +382,10 @@ position = Vector2(41, 38)
 shape = SubResource("RectangleShape2D_x6n8h")
 
 [node name="Prompt" type="Label" parent="BananaShelf" unique_id=1243149041]
-offset_left = -41.0
-offset_top = 14.0
-offset_right = 128.0
-offset_bottom = 70.0
+offset_left = -50.0
+offset_top = 120.0
+offset_right = 119.0
+offset_bottom = 176.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -406,10 +407,10 @@ position = Vector2(41, 38)
 shape = SubResource("RectangleShape2D_x6n8h")
 
 [node name="Prompt" type="Label" parent="BlueberryShelf" unique_id=574068217]
-offset_left = -41.0
-offset_top = 14.0
-offset_right = 128.0
-offset_bottom = 70.0
+offset_left = -34.0
+offset_top = -98.0
+offset_right = 135.0
+offset_bottom = -42.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -450,3 +451,5 @@ theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 25
+
+[node name="BlenderUI" parent="." unique_id=395107139 instance=ExtResource("5_kry3j")]
