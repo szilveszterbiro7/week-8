@@ -20,6 +20,8 @@ extends Node2D
 @onready var customer_spawn=$CustomerSpawn
 @onready var customer_position=$CustomerPosition
 @onready var order_label=$HUD/OrderLabel
+@onready var time_label=$HUD/TimeLabel
+@onready var game_over_label=$HUD/GameOverLabel
 
 var held_fruit=""
 var blender_fruits=[]
@@ -33,6 +35,10 @@ var toppings=["Cream","Cherry","Chocolate"]
 var order_fruits=[]
 var order_topping=""
 var customer_waiting=false
+var order_time=60
+var time_left=60
+var timer_active=false
+var game_over=false
 
 func _ready():
 	strawberry.get_node("Prompt").hide()
@@ -49,18 +55,23 @@ func _ready():
 	trash_prompt.hide()
 	customer_prompt.hide()
 	$HUD/GameOverLabel.hide()
+	time_label.text=""
+	game_over_label.hide()
 	spawn_customer()
 func _physics_process(_delta):
-	if blending or choosing_topping:
+	if game_over or blending or choosing_topping:
 		return
 	check_trash()
 	if holding_smoothie:
 		check_topping()
+		check_customer()
 		return
 	check_shelf(strawberry, "Strawberry")
 	check_shelf(banana, "Banana")
 	check_shelf(blueberry, "Blueberry")
 	check_blender()
+	if game_over:
+		return
 func check_shelf(shelf: Area2D, fruit:String):
 	var prompt=shelf.get_node("Prompt")
 	if not shelf.overlaps_body(player):
@@ -179,3 +190,85 @@ func new_order():
 	for fruits in order_fruits:
 		order_label.text+=fruits+"\n"
 	order_label.text+="Topping: "+order_topping
+	time_left=order_time
+	timer_active=true
+	time_label.modulate=Color.WHITE
+	time_label.text="Time left: 60s"
+func check_customer():
+	if not customer_waiting:
+		customer_prompt.hide()
+		return
+	if not customer.overlaps_body(player):
+		customer_prompt.hide()
+		return
+	customer_prompt.show()
+	if Input.is_action_just_pressed("interact"):
+		customer_prompt.hide()
+		serve_customer()
+func serve_customer():
+	var required=order_fruits.duplicate()
+	var prepared=smoothie_fruits.duplicate()
+	required.sort()
+	prepared.sort()
+	customer_waiting=false
+	if required==prepared and smoothie_topping==order_topping:
+		customer.set_color(Color.GREEN)
+		holding_smoothie=false
+		smoothie_fruits.clear()
+		smoothie_topping=""
+		holding_label.text="Holding: nothing"
+		order_label.text="Order Completed!"
+		customer_leave()
+	else:
+		customer.set_color(	Color.RED)
+		await get_tree().create_timer(2.0).timeout
+		if game_over:
+			return
+		customer.set_color(Color("#4287FF"))
+		customer_waiting=true
+func customer_leave():
+	timer_active=false
+	time_label.text=""
+	await get_tree().create_timer(1).timeout
+	var tween=create_tween()
+	tween.tween_property(customer,"position",customer_spawn.position, 2.0)
+	await tween.finished
+	customer.hide()
+	order_label.text="Waiting for customer..."
+	await get_tree().create_timer(1.0).timeout
+	spawn_customer()
+func _process(delta):
+	if game_over:
+		if Input.is_action_just_pressed("ui_accept"):
+			get_tree().reload_current_scene()
+			return
+		return
+	if not timer_active:
+		return
+	time_left-=delta
+	time_left=max(time_left,0)
+	time_label.text="Time: "+str(ceili(time_left))+"s"
+	if time_left<=10:
+		time_label.modulate=Color.RED
+	elif time_left<=20:
+		time_label.modulate=Color.ORANGE
+	else:
+		time_label.modulate=Color.WHITE
+	if time_left<=0:
+		lose_game()
+func lose_game():
+	game_over=true
+	timer_active=false
+	customer_waiting=false
+	player.set_physics_process(false)
+	customer.set_color(Color.RED)
+	customer_prompt.hide()
+	blender_ui.hide()
+	topping_ui.hide()
+	blender_ui.blender.blending=false
+	order_label.hide()
+	time_label.hide()
+	holding_label.hide()
+	blender_label.hide()
+	game_over_label.text="GAME OVER\nPress ENTER to restart"
+	game_over_label.show()
