@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://eqo6uufnqion" path="res://Assets/player.png" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cuuxvqn16ogih" path="res://Scenes/topping_ui.tscn" id="5_21xkr"]
 [ext_resource type="PackedScene" uid="uid://cws87fhnw8pr4" path="res://Scenes/blender_ui.tscn" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://dmewfyt064ldu" path="res://Scenes/customer.gd" id="7_6bp64"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
 texture = ExtResource("2_kry3j")
@@ -280,6 +281,9 @@ size = Vector2(125, 61.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_21xkr"]
 size = Vector2(89, 83)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ce5me"]
+radius = 122.0041
+
 [node name="Main" type="Node2D" unique_id=1225101251]
 script = ExtResource("1_jjgbg")
 
@@ -364,9 +368,9 @@ position = Vector2(223, -8.625)
 shape = SubResource("RectangleShape2D_jjvhh")
 
 [node name="Prompt" type="Label" parent="Blender" unique_id=996045196]
-offset_left = -11.0
+offset_left = -59.0
 offset_top = -38.0
-offset_right = 158.0
+offset_right = 110.0
 offset_bottom = 18.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
@@ -509,6 +513,81 @@ theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 25
 
+[node name="OrderLabel" type="Label" parent="HUD" unique_id=130331395]
+offset_left = 848.0
+offset_top = 12.0
+offset_right = 1076.0
+offset_bottom = 126.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 25
+
+[node name="TimeLabel" type="Label" parent="HUD" unique_id=201470287]
+offset_left = 963.0
+offset_top = 126.0
+offset_right = 1202.0
+offset_bottom = 194.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 30
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=880232937]
+offset_left = -39.0
+offset_top = 6.0
+offset_right = 1201.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.35686275, 0.62352943, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.22745098, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="HUD" unique_id=1493686359]
+offset_left = -41.0
+offset_top = -6.0
+offset_right = 1204.0
+offset_bottom = 665.0
+theme_override_colors/font_color = Color(0.89411765, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.24705882, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.16078432, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 150
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="BlenderUI" parent="." unique_id=395107139 instance=ExtResource("5_kry3j")]
+visible = false
 
 [node name="ToppingUI" parent="." unique_id=1689594979 instance=ExtResource("5_21xkr")]
+visible = false
+
+[node name="Customer" type="Area2D" parent="." unique_id=2005672018]
+position = Vector2(525, 753)
+script = ExtResource("7_6bp64")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Customer" unique_id=1594649645]
+position = Vector2(3, -30)
+shape = SubResource("CircleShape2D_ce5me")
+
+[node name="Prompt" type="Label" parent="Customer" unique_id=997237020]
+offset_left = 80.0
+offset_top = -74.0
+offset_right = 389.0
+offset_bottom = -13.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 25
+text = "[E] Serve"
+
+[node name="CustomerSpawn" type="Marker2D" parent="." unique_id=1230100861]
+position = Vector2(525, 752)
+gizmo_extents = 0.0
+
+[node name="CustomerPosition" type="Marker2D" parent="." unique_id=362102886]
+position = Vector2(355, 756)

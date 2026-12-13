@@ -15,6 +15,11 @@ extends Node2D
 @onready var topping_ui=$ToppingUI
 @onready var trash=$TrashCan
 @onready var trash_prompt=$TrashCan/Prompt
+@onready var customer=$Customer
+@onready var customer_prompt=$Customer/Prompt
+@onready var customer_spawn=$CustomerSpawn
+@onready var customer_position=$CustomerPosition
+@onready var order_label=$HUD/OrderLabel
 
 var held_fruit=""
 var blender_fruits=[]
@@ -23,6 +28,11 @@ var holding_smoothie=false
 var blending=false
 var smoothie_topping=""
 var choosing_topping=false
+var fruits=["Strawberry","Banana","Blueberry"]
+var toppings=["Cream","Cherry","Chocolate"]
+var order_fruits=[]
+var order_topping=""
+var customer_waiting=false
 
 func _ready():
 	strawberry.get_node("Prompt").hide()
@@ -37,6 +47,9 @@ func _ready():
 	topping_ui.topping_finished.connect(finish_topping)
 	topping_ui.topping_cancelled.connect(cancel_topping)
 	trash_prompt.hide()
+	customer_prompt.hide()
+	$HUD/GameOverLabel.hide()
+	spawn_customer()
 func _physics_process(_delta):
 	if blending or choosing_topping:
 		return
@@ -71,6 +84,7 @@ func check_blender():
 	if Input.is_action_just_pressed("interact"):
 		if held_fruit!="":
 			blender_fruits.append(held_fruit)
+			
 			held_fruit=""
 			holding_label.text="Holding: nothing"
 	elif Input.is_action_just_pressed("remove_fruit"):
@@ -145,3 +159,23 @@ func check_trash():
 		smoothie_topping=""
 		holding_label.text="Holding: nothing"
 		trash_prompt.hide()
+func spawn_customer():
+	customer_waiting=false
+	customer.position=customer_spawn.position
+	customer.set_color(Color("#4287FF"))
+	customer.show()
+	order_label.text="Waiting for customer..."
+	var tween=create_tween()
+	tween.tween_property(customer,"position", customer_position.position,2.0)
+	await tween.finished
+	customer_waiting=true
+	new_order()
+func new_order():
+	order_fruits.clear()
+	for i in range(randi_range(1,3)):
+		order_fruits.append(fruits.pick_random())
+	order_topping=toppings.pick_random()
+	order_label.text="ORDER:\n"
+	for fruits in order_fruits:
+		order_label.text+=fruits+"\n"
+	order_label.text+="Topping: "+order_topping
