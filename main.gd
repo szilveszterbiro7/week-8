@@ -10,12 +10,19 @@ extends Node2D
 @onready var blender_prompt=$Blender/Prompt
 @onready var blender_label=$HUD/BlenderLabel
 @onready var blender_ui=$BlenderUI
+@onready var topping=$Topping
+@onready var topping_prompt=$Topping/Prompt
+@onready var topping_ui=$ToppingUI
+@onready var trash=$TrashCan
+@onready var trash_prompt=$TrashCan/Prompt
 
 var held_fruit=""
 var blender_fruits=[]
 var smoothie_fruits=[]
 var holding_smoothie=false
 var blending=false
+var smoothie_topping=""
+var choosing_topping=false
 
 func _ready():
 	strawberry.get_node("Prompt").hide()
@@ -26,8 +33,16 @@ func _ready():
 	blender_label.text="Blender: Empty"
 	blender_ui.blending_finished.connect(finish_blending)
 	blender_ui.blending_cancelled.connect(cancel_blending)
+	topping_prompt.hide()
+	topping_ui.topping_finished.connect(finish_topping)
+	topping_ui.topping_cancelled.connect(cancel_topping)
+	trash_prompt.hide()
 func _physics_process(_delta):
-	if blending or holding_smoothie:
+	if blending or choosing_topping:
+		return
+	check_trash()
+	if holding_smoothie:
+		check_topping()
 		return
 	check_shelf(strawberry, "Strawberry")
 	check_shelf(banana, "Banana")
@@ -81,6 +96,7 @@ func finish_blending():
 	smoothie_fruits=blender_fruits.duplicate()
 	blender_fruits.clear()
 	holding_smoothie=true
+	smoothie_topping=""
 	blending=false
 	holding_label.text="Holding: Smoothie"
 	blender_label.text="Blender: Empty"
@@ -88,3 +104,44 @@ func finish_blending():
 func cancel_blending():
 	blending=false
 	player.set_physics_process(true)
+func check_topping():
+	if not topping.overlaps_body(player):
+		topping_prompt.hide()
+		return
+	topping_prompt.show()
+	if smoothie_topping=="":
+		topping_prompt.text="[E] Add topping"
+	else:
+		topping_prompt.text="[E] Change topping"
+	if Input.is_action_just_pressed("interact"):
+		choosing_topping=true
+		player.set_physics_process(false)
+		topping_prompt.hide()
+		topping_ui.start_topping()
+func finish_topping(selected_topping):
+	smoothie_topping=selected_topping
+	holding_label.text="Holding: Smoothie + "+smoothie_topping
+	choosing_topping=false
+	player.set_physics_process(true)
+func cancel_topping():
+	choosing_topping=false
+	player.set_physics_process(true)
+func check_trash():
+	if not trash.overlaps_body(player):
+		trash_prompt.hide()
+		return
+	if holding_smoothie:
+		trash_prompt.text="[E] Throw away Smoothie"
+	elif held_fruit!="":
+		trash_prompt.text="[E] Throw away "+held_fruit
+	else:
+		trash_prompt.hide()
+		return
+	trash_prompt.show()
+	if Input.is_action_just_pressed("interact"):
+		held_fruit=""
+		holding_smoothie=false
+		smoothie_fruits.clear()
+		smoothie_topping=""
+		holding_label.text="Holding: nothing"
+		trash_prompt.hide()

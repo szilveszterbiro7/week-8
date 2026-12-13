@@ -18,6 +18,7 @@ func _ready():
 	choco_button.pressed.connect(select_topping.bind("Chocolate"))
 	confirm_button.pressed.connect(confirm_topping)
 	confirm_button.disabled=true
+	hide()
 func select_topping(topping):
 	selected_topping=topping
 	smoothie.topping=topping
@@ -32,3 +33,10 @@ func _process(_delta):
 	if Input.is_action_just_pressed("ui_cancel"):
 		hide()
 		topping_cancelled.emit()
+func start_topping():
+	selected_topping=""
+	smoothie.topping=""
+	smoothie.queue_redraw()
+	confirm_button.disabled=true
+	show()
+	
