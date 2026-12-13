@@ -63,7 +63,7 @@ If a customer rejects your smoothie, you can change its topping or throw it away
 ## Built With
 
 - Godot Engine
-- Pixel art assets from Itch
+- Pixel art assets from itch.io credit to: LimeZu
 
 ## How to Run
 You can access the game on https://spagettimaffia.itch.io/smoothierush.
