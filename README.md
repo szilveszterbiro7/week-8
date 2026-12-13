@@ -3,6 +3,7 @@
 SmoothieRush is a pixel-art, smoothie-making game where you run your own smoothie shop, make smoothies, and serve customers before time runs out!
 
 Made for **Terra by Hack Club**by **SpagettiMaff**.
+<img width="1146" height="645" alt="Képernyőkép 2026-12-14 010452" src="https://github.com/user-attachments/assets/fa866845-9ad6-4839-b5a9-1452d9aa42c9" />
 
 ## Gameplay
 
@@ -33,6 +34,8 @@ How long can you keep your customers happy?
 - 60-second countdown per customer
 - Game-over and restart system
 - Main menu
+<img width="1148" height="648" alt="Képernyőkép 2026-12-14 011840" src="https://github.com/user-attachments/assets/268c9553-12fa-43f9-a507-7b8b0186d908" />
+
 
 ## Controls
 
@@ -54,11 +57,13 @@ How long can you keep your customers happy?
 -  Red — Incorrect order delivered or time has expired.
 
 If a customer rejects your smoothie, you can change its topping or throw it away and start again. The timer keeps running!
+<img width="1153" height="647" alt="image" src="https://github.com/user-attachments/assets/a0b0bd33-befd-4079-aa00-b7a03c2b1445" />
+
 
 ## Built With
 
 - Godot Engine
-- Pixel art assets
+- Pixel art assets from Itch
 
 ## How to Run
 You can access the game on https://spagettimaffia.itch.io/smoothierush.
