@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cuuxvqn16ogih"]
+
+[ext_resource type="Script" uid="uid://dedf5fpvddvvy" path="res://Scenes/smoothie.gd" id="1_5x4v1"]
+[ext_resource type="Script" uid="uid://c7qvatb1m4hxa" path="res://Scenes/topping_ui.gd" id="1_x80y2"]
+
+[node name="ToppingUI" type="CanvasLayer" unique_id=1689594979]
+script = ExtResource("1_x80y2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=737439120]
+offset_right = 1172.0
+offset_bottom = 679.0
+color = Color(0.23529412, 0.38039216, 0.3647059, 1)
+
+[node name="Title" type="Label" parent="." unique_id=962375646]
+offset_right = 1143.0
+offset_bottom = 68.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 45
+text = "Toppings"
+horizontal_alignment = 1
+
+[node name="Smoothie" type="Node2D" parent="." unique_id=1171685720]
+position = Vector2(578, 258)
+script = ExtResource("1_5x4v1")
+
+[node name="CreamButton" type="Button" parent="." unique_id=772197906]
+offset_left = 18.0
+offset_top = 470.0
+offset_right = 361.0
+offset_bottom = 521.0
+theme_override_font_sizes/font_size = 20
+text = "Whipped Cream"
+
+[node name="CherryButton" type="Button" parent="." unique_id=1151620833]
+offset_left = 396.0
+offset_top = 470.0
+offset_right = 756.0
+offset_bottom = 517.0
+theme_override_font_sizes/font_size = 20
+text = "Cherry"
+
+[node name="ChocolateButton" type="Button" parent="." unique_id=1913403462]
+offset_left = 791.0
+offset_top = 469.0
+offset_right = 1131.0
+offset_bottom = 515.0
+theme_override_font_sizes/font_size = 20
+text = "Chocolate Syrup"
+
+[node name="ConfirmButton" type="Button" parent="." unique_id=781674967]
+offset_left = 258.0
+offset_top = 540.0
+offset_right = 877.0
+offset_bottom = 634.0
+theme_override_font_sizes/font_size = 35
+text = "Confirm"
+
+[node name="Instructions" type="Label" parent="." unique_id=192440688]
+offset_left = 6.0
+offset_right = 266.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(2.4065375e-07, 0.14792943, 0.29708737, 1)
+theme_override_colors/font_shadow_color = Color(0.050980393, 0, 0.15294118, 1)
+theme_override_colors/font_outline_color = Color(0.050980393, 0, 0.15294118, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "Esc to go back"

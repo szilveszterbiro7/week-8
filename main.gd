@@ -26,7 +26,7 @@ func _ready():
 	blender_label.text="Blender: Empty"
 	blender_ui.blending_finished.connect(finish_blending)
 	blender_ui.blending_cancelled.connect(cancel_blending)
-func _physics_process(delta):
+func _physics_process(_delta):
 	if blending or holding_smoothie:
 		return
 	check_shelf(strawberry, "Strawberry")
